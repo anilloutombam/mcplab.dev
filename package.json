@@ -17,14 +17,14 @@
 		"astro": "astro"
 	},
 	"dependencies": {
-		"@astrojs/starlight": "^0.42.0",
+		"@astrojs/starlight": "^0.43.2",
 		"@fontsource-variable/figtree": "^5.3.0",
 		"@fontsource/kalam": "^5.3.0",
 		"@vercel/analytics": "^2.0.1",
-		"astro": "^7.3.2",
-		"astro-mermaid": "^2.1.0",
+		"astro": "^7.4.14",
+		"astro-mermaid": "^2.2.1",
 		"mermaid": "^11.17.2",
-		"sharp": "^0.35.5"
+		"sharp": "^0.35.6"
 	},
 	"overrides": {
 		"mermaid": {
@@ -32,7 +32,7 @@
 		}
 	},
 	"devDependencies": {
-		"prettier": "^3.9.6",
+		"prettier": "^3.10.2",
 		"prettier-plugin-astro": "^0.14.1"
 	}
 }
