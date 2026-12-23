@@ -21,6 +21,31 @@ Scenario JSON files are limited to 1 MiB (1,048,576 bytes).
 
 `outcome` is `success`, `error`, or `timeout`. `textContains` is case-sensitive and searches only MCP content items whose type is `text`. If `timeoutMs` is omitted, the CLI applies a 30-second deadline.
 
+## Editor validation
+
+Copy the [versioned schemas](https://github.com/anilloutombam/mcp-failure-lab/tree/main/schemas/v1)
+from the Failure Lab source checkout into your project. Use `scenario.schema.json` for any
+scenario, including calls to external tools and cases that intentionally pass invalid arguments.
+Use `fault-scenario.schema.json` to check argument names, types, and ranges for bundled tools in
+both primary and observer calls. Tool availability depends on the runner and transport.
+
+For VS Code, put the schemas under `schemas/v1/` in your workspace and add the following to
+`.vscode/settings.json`. Adjust the file patterns to match your filenames.
+
+```json
+{
+	"json.schemas": [
+		{ "fileMatch": ["**/*.scenario.json"], "url": "./schemas/v1/scenario.schema.json" },
+		{ "fileMatch": ["**/*.fault-scenario.json"], "url": "./schemas/v1/fault-scenario.schema.json" },
+		{ "fileMatch": ["**/*.target.json"], "url": "./schemas/v1/target.schema.json" }
+	]
+}
+```
+
+Keep the schema associations in the editor settings. Failure Lab rejects extra top-level fields
+such as `$schema` in scenario and target files. See [External MCP targets](/docs/external-targets/#editor-validation)
+for what the target schema checks.
+
 ## Protocol liveness calls
 
 `protocol_ping_liveness` sends a protocol ping during its own primary tool call. Its arguments

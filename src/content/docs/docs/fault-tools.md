@@ -3,6 +3,9 @@ title: Fault Tools
 description: Reference for health, protocol liveness, delay, cancellation, response, and transport fault tools.
 ---
 
+Use the [CLI fault catalog](/docs/cli/#faults) to list tool names, arguments, and limits in text or
+JSON from a Failure Lab source checkout.
+
 ## `ping`
 
 Returns a deterministic health payload with `status: "ok"` and a timestamp. Use it for discovery, smoke tests, and observer verification.

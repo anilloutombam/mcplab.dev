@@ -23,6 +23,16 @@ embedding credentials or connection details in the scenario.
 
 Target configuration files are limited to 1 MiB (1,048,576 bytes).
 
+## Editor validation
+
+Use `target.schema.json` to validate the structure of an HTTP or stdio target file, including
+which options belong to each transport and the types of `headerEnv` and `envFrom` mappings.
+See [Editor validation](/docs/scenarios/#editor-validation) for a local workspace setup.
+
+The schema checks the mappings as variable names. Failure Lab resolves their values during
+target setup. When loading an HTTP target, Failure Lab accepts HTTPS and allows cleartext HTTP
+only for loopback URLs with no configured request headers.
+
 ## Streamable HTTP
 
 ```json

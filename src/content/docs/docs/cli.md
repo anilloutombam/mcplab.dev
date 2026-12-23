@@ -34,6 +34,35 @@ npx mcp-failure-lab serve --transport http
 
 `--host`, `--port`, and `--path` require `--transport http`.
 
+## `faults`
+
+Run these commands from a current Failure Lab source checkout. [Source setup](/docs/development/)
+
+```sh
+npm run --silent dev -- faults
+npm run --silent dev -- faults --json
+```
+
+The text catalog lists the bundled tools with their descriptions, supported transports, parameters,
+defaults, and limits. Both forms print to stdout and exit with code `0` without starting an MCP server.
+An unsupported argument prints usage to stderr and exits with code `1`.
+
+The JSON output has `schemaVersion: 1` and a `faults` array sorted by tool name. Each entry has
+`name`, `description`, `transports`, `parameters`, and `limits`. Transport values are `stdio`
+and `http`. The `parameters` field is a Draft 7 JSON Schema with argument names in `properties`.
+The schema lists mandatory arguments in `required` when present and describes defaults, ranges,
+and enum values. The `limits` object contains additional numeric limits when they apply. The
+optional `notes` field describes requirements such as a legacy HTTP session.
+
+For example, use `jq` to print the schema for `delayMs`.
+
+```sh
+npm run --silent dev -- faults --json |
+  jq '.faults[] | select(.name == "delay") | .parameters.properties.delayMs'
+```
+
+See [Fault Tools](/docs/fault-tools/) for activation and transport behavior.
+
 ## `run`
 
 ```sh
@@ -63,6 +92,8 @@ Console is the default. Pass `--report json` for structured data or `--report ju
 JUnit output is written to stdout.
 
 ## Exit codes
+
+These codes apply to `run`.
 
 | Code | Meaning                                         |
 | ---- | ----------------------------------------------- |
